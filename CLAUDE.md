@@ -58,12 +58,16 @@ de alguém lembrar não é rotina.
 `datetime.date`, e o projeto compara `expira` em quase todo `val()`. Reabrir a faixa só **com
 medição**; um resultado de outro interpretador é número novo, não conferência de um antigo.
 
-**Instalar — e NÃO é `pip install -e .`** (B-04: o build falha, o projeto não é pacote; o
-`pyproject.toml` declara versões). O comando sai da própria lista:
+**Instalar as dependências declaradas**, como o workflow de testes atual:
 
 ```bash
-python alocacao/ambiente.py --instalar   # imprime o pip install exato
+python -m pip install ".[dev,lint,paralelo]"
 ```
+
+O `pyproject.toml` declara `[tool.setuptools] packages = []`: instala as dependências,
+sem converter os módulos em um pacote importável. O comentário histórico B-04 e a revisão
+de 24/09 no próprio manifesto explicam essa evolução. `python alocacao/ambiente.py --instalar`
+continua imprimindo o comando das dependências que compõem a impressão do ambiente.
 
 **Dependências só no `pyproject.toml`, com pino `==`.** Não existe `requirements.txt` de
 propósito (N-01: duas listas que concordam por acidente). Os grupos `lint`, `captura`,
