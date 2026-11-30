@@ -3503,7 +3503,7 @@ Wayback") não tinha sido feita à fonte.
 
 ## CI-06 · O manifesto mudou, mas o selo do ambiente pré-registrado ficou no anterior
 
-*30/11/2026. Achado aberto, medido por GPT-6 Astra Pro (`outra-ia`). A categoria de autoria
+*30/11/2026. Registro da abertura, medido por GPT-6 Astra Pro (`outra-ia`). A categoria de autoria
 causadora não foi determinada; o commit de origem observável é o do Dependabot abaixo.*
 
 **O que se mediu.** No commit `2d964bb0ac532e601f9625bf852ba44a375cee19`, com Python 3.11.18
@@ -3525,14 +3525,31 @@ pelo manifesto, e o portão técnico acusa essa divergência. pytest é classifi
 ferramenta: esta medição não demonstra mudança em resultado financeiro. A impressão inclui
 `dependencies` e `dev`, por desenho, inclusive pytest.
 
-**Guarda e estado.** A guarda P-15 já detecta o problema e proíbe trocar o valor esperado
-apenas para passar. Nenhum hash, versão, resultado pré-registrado ou política foi alterado
-nesta auditoria. A reconciliação técnica do ambiente está registrada na
-[P-186](PENDENCIAS.md); o achado continua aberto.
+**Guarda e estado na abertura.** A guarda P-15 detectou o problema e proíbe trocar o valor
+esperado apenas para passar. Na medição inicial, nenhum hash, versão, resultado
+pré-registrado ou política foi alterado. A reconciliação ficou registrada na
+[P-186](PENDENCIAS.md).
+
+**Correção na branch, 30/11/2026.** O
+[commit 0e17221d](https://github.com/OsvaldoSantana/meol/commit/0e17221d3f26e3b201399c98ad1fd85ce46675cf)
+restaura pytest 9.1.1, a referência já selada. Aceitar 9.2.0 como novo ambiente exigiria o
+procedimento da P-15: registro versionado em `REGISTRO-vN.md` e reconferência dos resultados.
+A restauração
+corrige a alteração isolada do manifesto; não substitui o hash esperado nem aceita uma
+nova referência. `politica.yaml` e os registros históricos R1–R4 permaneceram idênticos.
+
+**Medido depois da correção:** Python 3.11.18, pytest **9.1.1 instalado**, `pip check`
+aprovado e `ambiente.conferir(avisar=False)` igual a `({}, {}, [])`. A impressão calculada
+é novamente **7565df1381e2c1ed**. A guarda P-15 original passou, sem edição. A comparação
+canônica de quatro cenários sintéticos de `alocar()` e, quando há alvo, `motor_aporte()`
+deu **zero diferenças em 4.536 folhas**, inclusive alertas, pendências e procedência.
+Isso verifica estabilidade desses cenários; não reexecuta nem reconfirma os backtests
+históricos. A [PR #114](https://github.com/OsvaldoSantana/meol/pull/114) ainda depende de
+revisão e integração; o registro da correção não aprova a política de modelos.
 
 ## CI-07 · A mutação da P-141 procura uma versão antiga de pytest e para antes de medir
 
-*30/11/2026. Achado aberto, medido por GPT-6 Astra Pro (`outra-ia`). Categoria de autoria
+*30/11/2026. Registro da abertura, medido por GPT-6 Astra Pro (`outra-ia`). Categoria de autoria
 causadora não determinada; a atualização que tornou a falha observável está identificada.*
 
 **O que se mediu.** Na mesma rodada e árvore do CI-06, a guarda
@@ -3547,6 +3564,39 @@ comprovar: inserir xdist no grupo `dev` precisa alterar a impressão do ambiente
 observada é do preparo desse experimento, não uma demonstração de que a propriedade mudou.
 O padrão é a duplicação de uma versão fora de sua fonte única, o problema da família N-01.
 
-**Guarda e estado.** O caso existente reproduz a interrupção. Não foi removido, dispensado
-ou atualizado para obter aprovação. A manutenção do instrumento, preservando a mutação e
-sua asserção, fica ligada à [P-186](PENDENCIAS.md). Nenhuma correção de código foi aplicada.
+**Guarda e estado na abertura.** O caso existente reproduziu a interrupção. Na medição
+inicial não foi removido, dispensado nem atualizado; a manutenção do instrumento ficou
+ligada à [P-186](PENDENCIAS.md), preservando a mutação e sua asserção.
+
+**Correção na branch, 30/11/2026, commit `0e17221d`.** A mutação lê o pin de pytest em
+`dev` e o de pytest-xdist em `paralelo`. O teste roda com os pins reais e com ambos
+substituídos por versões sintéticas `0.0.0` apenas em uma cópia temporária. Nenhuma versão
+sintética é instalada. A impressão de referência vem dessa mesma cópia antes de incluir
+xdist; assim, a troca dos pins no preparo não pode produzir um falso positivo.
+
+O caso exige ausência inicial de xdist, inclusão efetiva em `dev`, alteração apenas da
+versão adicionada e mudança da impressão. Também confere que o manifesto real continua
+idêntico. **Dois controles em memória foram detectados:** reintroduzir o literal antigo
+de pytest interrompe a âncora; reintroduzir o de xdist falha na versão adicionada. Isso
+demonstra que restaurar pytest no manifesto não é o único motivo de o teste passar.
+
+Comando dirigido, executado com as versões conferidas no CI-06:
+
+```bash
+python -m pytest \
+  alocacao/test_alocacao.py::test_P15_a_impressao_registrada_bate_com_o_pyproject \
+  alocacao/test_p141_paralelo.py \
+  -n 2 --dist loadgroup -p no:cacheprovider -rfE
+```
+
+**Resultado: 5 passed.** A P-186 permanece ativa para acompanhar a revisão e integração
+da correção. A rodada completa de 30/11/2026, após a correção, executou `tools/testar.py`
+com quatro workers, `--dist loadgroup` e o recorte `not slow and not privado and not acervo`:
+**2.593 passed, 13 skipped e 5 failed**. Ruff e mypy passaram nas cinco suítes. As cinco
+falhas restantes são os casos de navegador de `tools/test_pesquisa.py`; o Chromium oficial
+preparado responde a `--version`, mas este executor nega a criação de sockets `AF_UNIX`
+necessários à sua inicialização. A árvore permaneceu parada durante a medição.
+
+A [PR #114](https://github.com/OsvaldoSantana/meol/pull/114) registra o detalhamento e os
+limites. O resultado completo continua sendo **falha**; os testes locais não substituem
+o CI, cujo portão de identificação do modelo é independente destes dois achados.
