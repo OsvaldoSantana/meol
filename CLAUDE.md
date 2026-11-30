@@ -421,7 +421,7 @@ O que é medido, onde, com que frequência e o que **não** é: **`docs/metricas
 Nenhum número dela é copiado para cá — lê-se da fonte.
 
 - **Portões sem ninguém lembrar (P7):** `.github/workflows/testes.yml`. Todo push e PR roda as
-  quatro suítes sem `slow`, mais ruff e mypy; o semanal roda a completa contra o armazém, a
+  cinco suítes sem `slow`, mais ruff e mypy; o semanal roda a completa contra o armazém, a
   cobertura e a issue de `expira`. `privado` fica fora do CI por nome.
 - **Todo achado, retratação ou reincidência novo ganha a sua linha em
   `docs/metricas/eventos.csv` no mesmo commit.** Campo que o texto não diz fica `desconhecido`,
