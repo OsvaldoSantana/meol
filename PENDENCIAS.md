@@ -291,6 +291,26 @@ e o `veto()` aplicado à direção vencedora. **E, no mesmo commit do fechamento
 
 ---
 
+## P-186 · Reconciliar a atualização de pytest com o registro de ambiente e a guarda P-141
+
+**Dono:** manutenção do projeto, com executor admitido pela política de modelos ·
+**Gatilho:** antes da próxima integração que declare o portão técnico aprovado ·
+**Classe:** `BLOQUEIA_O_SISTEMA`
+
+Os achados [CI-06 e CI-07](ACHADOS.md) foram medidos em 30/11/2026 no commit documental
+`2d964bb0ac532e601f9625bf852ba44a375cee19`. A atualização de pytest 9.1.1 para 9.2.0, já
+existente em `07bc86f2920c4bb500af801b64f51626da1831bb`, deixou o selo registrado em
+`politica.yaml` diferente do calculado pelo manifesto e fez a mutação da P-141 parar na
+busca de um literal antigo. Não é falta de instalação: as versões declaradas foram instaladas.
+
+**Fecha com:** análise registrada do ambiente de referência, reconciliação pelo
+procedimento do pré-registro quando aplicável, e a guarda P-141 executando a mutação e
+demonstrando a propriedade pretendida. Os dois testes devem ser executados com resultado
+registrado. Não substituir o hash esperado, relaxar a guarda ou trocar dependências apenas
+para obter verde. Esta pendência não altera a política de modelos nem aprova a integração.
+
+---
+
 ## Ao voltar ao desktop
 
 *Encurtada em 03/10/2026: só o que está vivo. A versão anterior, inteira, está no histórico das

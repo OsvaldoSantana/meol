@@ -3500,3 +3500,53 @@ Wayback") não tinha sido feita à fonte.
 
 **O que muda.** A limitação fica `NAO_CONSERTADA` com o ENET em `o_que_resolveria` e a pendência
 **P-184**. Nenhuma guarda nova: o n = 2 não sustenta regra, sustenta o caminho.
+
+## CI-06 · O manifesto mudou, mas o selo do ambiente pré-registrado ficou no anterior
+
+*30/11/2026. Achado aberto, medido por GPT-6 Astra Pro (`outra-ia`). A categoria de autoria
+causadora não foi determinada; o commit de origem observável é o do Dependabot abaixo.*
+
+**O que se mediu.** No commit `2d964bb0ac532e601f9625bf852ba44a375cee19`, com Python 3.11.18
+e as dependências exatas de `.[dev,lint,paralelo]`, `python tools/testar.py` executou as cinco
+suítes no recorte `not slow and not privado and not acervo`, com quatro workers e
+`--dist loadgroup`. A guarda
+`alocacao/test_alocacao.py::test_P15_a_impressao_registrada_bate_com_o_pyproject` falhou:
+`politica.yaml` registra **7565df1381e2c1ed** e o manifesto atual calcula **7e573a9d5d587488**.
+O instalado coincide com o declarado; a divergência está entre declaração e selo registrado.
+
+O commit `07bc86f2920c4bb500af801b64f51626da1831bb`, de 02/11/2026, atualizou somente pytest
+de 9.1.1 para 9.2.0 em `pyproject.toml`. O cálculo diagnóstico em memória, mudando apenas
+pytest para 9.1.1, recupera exatamente o selo antigo. `pyproject.toml`, `politica.yaml`,
+`ambiente.py` e o teste são idênticos entre a base `4299dfd9174e03c6b303cff3575a9ef676449fda`
+e o commit documental medido. **n = 1 mudança de dependência e 1 guarda falha.**
+
+**A consequência em termos do projeto.** O registro não descreve mais o ambiente declarado
+pelo manifesto, e o portão técnico acusa essa divergência. pytest é classificado como
+ferramenta: esta medição não demonstra mudança em resultado financeiro. A impressão inclui
+`dependencies` e `dev`, por desenho, inclusive pytest.
+
+**Guarda e estado.** A guarda P-15 já detecta o problema e proíbe trocar o valor esperado
+apenas para passar. Nenhum hash, versão, resultado pré-registrado ou política foi alterado
+nesta auditoria. A reconciliação técnica do ambiente está registrada na
+[P-186](PENDENCIAS.md); o achado continua aberto.
+
+## CI-07 · A mutação da P-141 procura uma versão antiga de pytest e para antes de medir
+
+*30/11/2026. Achado aberto, medido por GPT-6 Astra Pro (`outra-ia`). Categoria de autoria
+causadora não determinada; a atualização que tornou a falha observável está identificada.*
+
+**O que se mediu.** Na mesma rodada e árvore do CI-06, a guarda
+`alocacao/test_p141_paralelo.py::test_P141_MUTACAO_xdist_em_dev_mudaria_a_impressao` falhou
+em `assert texto.count(alvo) == 1`: o alvo literal é `pytest==9.1.1`, enquanto
+`pyproject.toml` contém `pytest==9.2.0` desde `07bc86f2920c4bb500af801b64f51626da1831bb`.
+A contagem foi **0**, e a inclusão de xdist na cópia temporária nem chegou a ocorrer.
+O teste e o manifesto são idênticos à base anterior ao PR documental. **n = 1 guarda.**
+
+**A consequência em termos do projeto.** O teste deixa de alcançar a mutação que deveria
+comprovar: inserir xdist no grupo `dev` precisa alterar a impressão do ambiente. A falha
+observada é do preparo desse experimento, não uma demonstração de que a propriedade mudou.
+O padrão é a duplicação de uma versão fora de sua fonte única, o problema da família N-01.
+
+**Guarda e estado.** O caso existente reproduz a interrupção. Não foi removido, dispensado
+ou atualizado para obter aprovação. A manutenção do instrumento, preservando a mutação e
+sua asserção, fica ligada à [P-186](PENDENCIAS.md). Nenhuma correção de código foi aplicada.
