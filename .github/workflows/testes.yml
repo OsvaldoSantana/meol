@@ -3,7 +3,8 @@
 # Ate aqui nenhum portao rodava sem alguem lembrar -- e a regua 15 do CLAUDE.md existe porque
 # "verde" medido numa arvore que ninguem conferiu nao e verde no repositorio.
 #
-#   a cada push em main  -> as tres suites SEM `slow`, em paralelo, mais ruff e mypy (rapido)
+#   push em main e PRs cobertos -> cinco suites no recorte do CI, em paralelo,
+#                                mais ruff e mypy (rapido)
 #   semanal e manual     -> a suite COMPLETA com `slow`, lendo o acervo do armazem pelo
 #                           `acervo.abrir` (fase0/materializar_acervo.py), com cobertura
 #                           (docs/metricas/cobertura.csv, commit do bot so se mudar) e o
@@ -16,8 +17,9 @@
 # por nome, e roda na maquina dele. Achado na PRIMEIRA execucao deste workflow (36142833762):
 # dois testes dependiam de um arquivo que so existe la, e nenhum portao tinha rodado fora dela.
 #
-# Job vermelho = e-mail: o GitHub avisa por e-mail a falha de workflow a quem disparou (push)
-# e ao dono do repositorio (agendado), pela configuracao padrao de notificacao da conta.
+# O resultado fica na aba Actions. O recebimento de notificacoes por e-mail ou pela
+# interface depende das preferencias da conta no GitHub Actions. Job vermelho nao
+# comprova que uma mensagem chegou ao responsavel; ver docs/metricas/README.md.
 #
 # O silver NAO esta no armazem: no semanal os testes dele pulam, visivelmente
 # (`exigir_acervo`, pasta por acervo). O que o registro diz existir e o armazem nao entrega

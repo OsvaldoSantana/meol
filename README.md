@@ -10,6 +10,7 @@ Adota a disciplina do método e diverge em pontos documentados, um a um, em
 
 [![Testes](https://github.com/OsvaldoSantana/meol/actions/workflows/testes.yml/badge.svg)](https://github.com/OsvaldoSantana/meol/actions/workflows/testes.yml)
 [![Captura CVM](https://github.com/OsvaldoSantana/meol/actions/workflows/captura_cvm.yml/badge.svg)](https://github.com/OsvaldoSantana/meol/actions/workflows/captura_cvm.yml)
+![Estado: desenvolvimento](https://img.shields.io/badge/estado-em_desenvolvimento-0969DA)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)
 [![Código: Apache-2.0](https://img.shields.io/badge/c%C3%B3digo-Apache--2.0-D22128)](LICENSE)
 [![Prosa: CC BY 4.0](https://img.shields.io/badge/prosa-CC%20BY%204.0-EF9421)](LICENSE-DOCS)
@@ -23,6 +24,23 @@ Adota a disciplina do método e diverge em pontos documentados, um a um, em
 > calculation that depends on an unconfirmed input refuses to run instead of defaulting to zero.
 > Rules live in versioned YAML, assets pass through named gates rather than a score, and
 > hypotheses are pre-registered with hashes before any data is touched. Written in Portuguese.
+
+> [!IMPORTANT]
+> **Estado do produto:** há código de análise e aporte, mas o marco de primeiro uso real
+> continua pendente no [PLANO](PLANO.md). Um teste aprovado não encerra esse marco.
+
+**Legenda:** 🟢 Implementado/evidenciado · 🔵 Em andamento documentado · 🟡 Pendente/a definir · 🟣 Experimental · 🔴 Bloqueio/cuidado concreto. A cor sempre acompanha um texto; não indica, sozinha, qualidade ou aprovação.
+
+**Para quem:** o mantenedor que pretende usá-lo na própria rotina; quem quer estudar a procedência
+dos cálculos; e desenvolvedores que desejam reproduzir ou revisar a implementação.
+O uso por terceiros depende das decisões registradas no [PLANO](PLANO.md).
+
+**Visão:** chegar da origem do dado à decisão explicada de aporte, incluindo uma régua de
+empresa quando os marcos M2 e M3 forem cumpridos. A ordem permanece a do plano existente.
+
+**Explore por pergunta:** [entender os módulos](docs/README.md) ·
+[entender os termos](docs/glossario.md) · [usar a porta mensal](docs/uso/aporte-do-mes.md) ·
+[ver o que falta](PENDENCIAS.md).
 
 **Arquitetura e requisitos:** [levantamento aplicado ao MEOL](docs/arquitetura/levantamento-aplicado-2026-10-16.md) e [matriz de aderência](docs/arquitetura/matriz-de-aderencia.md). A avaliação não altera a ordem do PLANO.
 
@@ -64,33 +82,31 @@ O texto, com os erros que deram origem a cada uma, está num lugar só:
 ## Como funciona
 
 ```mermaid
-flowchart LR
-    subgraph fontes["Fontes primárias"]
-        B3["B3<br/>COTAHIST, eventos"]
-        CVM["CVM<br/>DFP, ITR, FCA, cadastro"]
-        NEFIN["NEFIN<br/>fatores de risco"]
+flowchart TD
+    subgraph APORTE["M1: motor implementado"]
+        ESTADO["Estado do usuário e preços necessários"] --> MOTOR["Motor de aporte e portões"]
+        REGRAS["YAML: custos, política e procedência"] --> MOTOR
+        MOTOR --> SAIDA["Quanto, para onde e por quê"]
+        MOTOR --> RECUSA["Insumo não confirmado: recusa explicada"]
     end
-
-    subgraph acervo["Acervo com hash"]
-        R2[("Armazém<br/>chave = sha256<br/>nunca sobrescreve")]
-        REG["Registro de capturas<br/>versionado no git"]
+    subgraph DADOS["Frente de dados e pesquisa"]
+        FONTES["B3, CVM e NEFIN"] --> ACERVO["Capturas, versões e acervo por hash"]
+        ACERVO --> LEITORES["Leitores e instrumentos de análise"]
+        LEITORES --> REGUA["Régua de empresa: construção em curso"]
     end
-
-    subgraph motor["Motor"]
-        CUSTOS["custos.yaml<br/>procedência por valor"]
-        POL["politica.yaml<br/>portões e ordem"]
-        PORT{{"9 portões<br/>fase aporte → fase universo"}}
-    end
-
-    B3 & CVM -->|"captura diária<br/>GitHub Actions"| R2
-    R2 --- REG
-    R2 --> AJ["Série ajustada<br/>proventos conferidos pelo preço"]
-    AJ --> PORT
-    NEFIN --> PORT
-    CUSTOS --> PORT
-    POL --> PORT
-    PORT --> OUT["Quanto, para onde,<br/>e o motivo de cada exclusão"]
+    REGUA -.->|"Integração pendente; depende dos marcos"| MOTOR
+    classDef implementado fill:#dafbe1,stroke:#1a7f37,color:#1f2328
+    classDef pendente fill:#fff8c5,stroke:#9a6700,color:#1f2328
+    classDef cuidado fill:#ffebe9,stroke:#cf222e,color:#1f2328
+    class MOTOR,SAIDA implementado
+    class REGUA pendente
+    class RECUSA cuidado
 ```
+
+O motor de aporte recebe o estado e as regras; a régua de empresa ainda depende dos
+marcos seguintes. A seta pontilhada representa essa integração pendente. A existência
+das capturas no código não substitui conferir a [execução atual no GitHub Actions](https://github.com/OsvaldoSantana/meol/actions).
+As limitações de cada dado continuam registradas na política e nos laudos.
 
 Os portões têm duas fases, porque decidem coisas diferentes. A fase **aporte** decide
 *quanto* dinheiro segue (dívida, reserva) e pode encerrar o processo. A fase **universo**
@@ -99,12 +115,14 @@ encerra. A ordem é dado em `alocacao/politica.yaml`, e o motor a itera.
 
 ### Onde o projeto está
 
-| marco | o sistema passa a | estado |
+| Marco | Resultado pretendido | Estado registrado e evidência |
 |---|---|---|
-| **M1** · decidir o aporte | dizer quanto entra, para qual classe e por qual rota, com custo e imposto medidos | pronto |
-| **M2** · decidir com dado próprio | ler balanço e evento societário do próprio acervo | em andamento |
-| **M3** · decidir o papel | aplicar uma régua de empresa pré-registrada e medida | depende do M2 |
-| **M4** · fazer isso sozinho | capturar sem ninguém lembrar, e acusar a falha em vez de escondê-la | captura diária da CVM e da B3 rodando desde 24/09/2026 |
+| **M1 · decidir o aporte** | Explicar valor, classe, rota, custo e imposto | 🟡 Código e porta de uso prontos; **uso real ainda pendente**, conforme [PLANO §2](PLANO.md#2-marcos-com-o-estado-medido) |
+| **M2 · decidir com dado próprio** | Ler balanços e eventos do próprio acervo | 🔵 Em andamento; leitor da CVM implementado, com lacunas e dependências no [caminho crítico](PLANO.md#3-caminho-crítico--o-motor-decisão-de-0310) |
+| **M3 · decidir o papel** | Aplicar régua de empresa pré-registrada e medida | 🔴 Depende de M2; não declarar seleção de papéis concluída |
+| **M4 · automatizar as capturas** | Capturar e sinalizar falhas | 🟢 Automação implementada; histórico no [PLANO](PLANO.md), execução vigente em [Actions](https://github.com/OsvaldoSantana/meol/actions) |
+
+Esta tabela resume o plano existente; não cria novos marcos, prazos ou aceites.
 
 O plano, com a ordem do que falta e o motivo da ordem, está em [`PLANO.md`](PLANO.md).
 O que está aberto, com dono, gatilho e classe, está em [`PENDENCIAS.md`](PENDENCIAS.md).
@@ -124,18 +142,21 @@ As versões ficam pinadas com `==` num lugar só, o [`pyproject.toml`](pyproject
 conferir o ambiente antes de acreditar num número:
 
 ```bash
-cd alocacao
-python ambiente.py          # diz se o que está instalado bate com o que foi declarado
-python demo_aporte.py       # o motor de aporte, de ponta a ponta
-python cenarios.py          # varredura de cenários
-python impacto.py <alvo>    # o que alcança uma constante, função ou campo
+python alocacao/ambiente.py          # diz se o instalado bate com o declarado
+python alocacao/demo_aporte.py       # demonstração do motor de aporte
+python alocacao/cenarios.py          # varredura de cenários
+python alocacao/impacto.py <alvo>     # o que alcança uma constante, função ou campo
 ```
 
-Os testes, como o CI roda num clone limpo:
+Na raiz do repositório, o comando central executa as cinco suítes, lint e tipos,
+com o mesmo recorte sem dados privados usado no CI:
 
 ```bash
-python -m pytest alocacao fase0 auditoria tools -m "not slow and not privado and not acervo"
+python tools/testar.py
 ```
+
+O resultado vale para o ambiente em que foi executado. Para conhecer o alcance dos testes,
+consulte [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **O que um clone sozinho não roda.** Os testes marcados `slow` leem o acervo de dados de
 mercado, com gigabytes do COTAHIST e dos arquivos da CVM. Ele fica num armazém privado e não
