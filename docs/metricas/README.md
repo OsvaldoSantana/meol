@@ -7,7 +7,7 @@ abaixo. Nenhum deles é copiado para o `CLAUDE.md` (§8: número que envelhece s
 
 | medida | onde | quando | quem roda |
 |---|---|---|---|
-| três suítes **sem** `slow`, ruff, mypy | `.github/workflows/testes.yml`, job `rapido` | a cada push em `main` | GitHub, sozinho |
+| cinco suítes no recorte do CI, ruff e mypy | `.github/workflows/testes.yml`, job `rapido` | push em `main` e PRs cobertos pelo workflow | GitHub, sozinho |
 | suíte **completa**, com `slow`, lendo o acervo do armazém | `testes.yml`, job `completo` | segunda 08:00 (Brasília) e manual | GitHub, sozinho |
 | cobertura de linhas por módulo | `docs/metricas/cobertura.csv` (commit do bot só se mudar) | semanal | GitHub, sozinho |
 | constante com `expira` em até 7 dias | uma issue "Constantes vencendo" (a aberta é atualizada) | semanal | GitHub, sozinho |
@@ -19,8 +19,14 @@ abaixo. Nenhum deles é copiado para o `CLAUDE.md` (§8: número que envelhece s
 | o que toda sessão lê, antes e depois de cada corte | `docs/metricas/contexto-de-sessao.md`, por `auditoria/tamanho_do_contexto.py` | a cada corte | quem corta |
 | tempo e tokens por pedido das sessões | `py -3.11 tools/analisar_sessoes.py` → `data/analise-sessoes/` | quando se quer ler | à mão, na máquina dele |
 
-**Job vermelho vira e-mail** pela notificação padrão do GitHub: falha de workflow avisa quem
-disparou (push) e o dono do repositório (agendado).
+**Recorte do job `rapido`:** `alocacao`, `fase0`, `auditoria`, `tools` e `medicoes`, com o filtro
+`not slow and not privado and not acervo`. Os testes com esses marcadores ficam fora dessa
+rodada. A validação do título do PR ocorre antes das suítes; se ela falha, as etapas seguintes
+são puladas. Consulte a execução para distinguir teste aprovado, reprovado e não executado.
+
+**Notificações:** o resultado fica na aba Actions. O recebimento por e-mail ou pela interface
+depende das [preferências de notificação do GitHub Actions](https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications).
+Um job reprovado não comprova que uma mensagem chegou ao responsável.
 
 ## Como se lê
 

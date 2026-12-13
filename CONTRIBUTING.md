@@ -28,15 +28,17 @@ Durante a mudança, a suíte que você tocou, sem os lentos:
 python -m pytest <pasta> -m "not slow and not privado and not acervo" -n auto --dist loadgroup
 ```
 
-Antes de abrir o PR, as quatro suítes, e o lint e os tipos em zero:
+Antes de abrir o PR, na raiz do repositório, execute o comando central das **cinco suítes**,
+mais lint e tipos:
 
 ```bash
-for s in alocacao fase0 auditoria tools medicoes; do
-  python -m pytest $s -m "not privado and not acervo" -n auto --dist loadgroup -p no:cacheprovider
-done
-python -m ruff check alocacao fase0 auditoria tools medicoes
-for d in alocacao fase0 auditoria tools medicoes; do (cd $d && python -m mypy .); done
+python tools/testar.py
 ```
+
+O script usa `-m "not slow and not privado and not acervo"`, conserva o agrupamento
+`--dist loadgroup` e guarda a saída de falhas em `.testar/`. O comando e seu alcance estão
+em [`tools/testar.py`](tools/testar.py). A execução completa com acervo e estado privado é
+reservada ao ambiente que possui esses dados: `py -3.11 tools/testar.py --tudo`.
 
 Três marcadores ficam fora de um clone. `acervo` e `slow` leem o dado de mercado, que mora num
 armazém privado ([por quê](docs/reproduzir.md)). `privado` lê a situação financeira real do
@@ -68,3 +70,11 @@ igual para você.
 
 Vazamento de dado pessoal conta como vulnerabilidade: veja o [`SECURITY.md`](SECURITY.md). A
 convivência segue o [Código de Conduta](CODE_OF_CONDUCT.md).
+
+## Título do pull request
+
+O CI confere a etiqueta `[modelo=<modelo> classe=<classe>]`, conforme
+[`docs/metricas/modelos-por-tarefa.yaml`](docs/metricas/modelos-por-tarefa.yaml).
+Registre o modelo real utilizado. Se ele não estiver cadastrado, a política precisa ser
+avaliada pelo mantenedor; não use o nome de outro modelo para satisfazer a checagem.
+Essa etiqueta mede o processo e não representa aprovação de produto.

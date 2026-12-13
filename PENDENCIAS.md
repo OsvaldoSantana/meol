@@ -291,6 +291,44 @@ e o `veto()` aplicado à direção vencedora. **E, no mesmo commit do fechamento
 
 ---
 
+## P-186 · Reconciliar a atualização de pytest com o registro de ambiente e a guarda P-141
+
+**Dono:** manutenção do projeto, com executor admitido pela política de modelos ·
+**Gatilho:** antes da próxima integração que declare o portão técnico aprovado ·
+**Classe:** `BLOQUEIA_O_SISTEMA`
+
+Os achados [CI-06 e CI-07](ACHADOS.md) foram medidos em 30/11/2026 no commit documental
+`2d964bb0ac532e601f9625bf852ba44a375cee19`. A atualização de pytest 9.1.1 para 9.2.0, já
+existente em `07bc86f2920c4bb500af801b64f51626da1831bb`, deixou o selo registrado em
+`politica.yaml` diferente do calculado pelo manifesto e fez a mutação da P-141 parar na
+busca de um literal antigo. Não é falta de instalação: as versões declaradas foram instaladas.
+
+**Fecha com:** análise registrada do ambiente de referência, reconciliação pelo
+procedimento do pré-registro quando aplicável, e a guarda P-141 executando a mutação e
+demonstrando a propriedade pretendida. Os dois testes devem ser executados com resultado
+registrado. Não substituir o hash esperado, relaxar a guarda ou trocar dependências apenas
+para obter verde. Esta pendência não altera a política de modelos nem aprova a integração.
+
+**Progresso em 30/11/2026 — correção técnica validada na branch; revisão e integração
+pendentes.** O [commit 0e17221d](https://github.com/OsvaldoSantana/meol/commit/0e17221d3f26e3b201399c98ad1fd85ce46675cf)
+restaura pytest 9.1.1, o ambiente já selado, e faz a mutação P-141 ler os dois pins do TOML.
+Python 3.11.18 e pytest 9.1.1 foram efetivamente usados; `ambiente.conferir(avisar=False)`
+não encontrou divergências nem ausências. A impressão voltou a `7565df1381e2c1ed` sem
+alterar `politica.yaml`, os registros R1–R4 ou os valores esperados da P-15.
+
+A guarda P-15 e os quatro casos da P-141 passaram (**5 passed**). Dois controles em
+memória, reintroduzindo separadamente os literais antigos, foram detectados pelo cenário
+de pins simulados. A comparação de quatro cenários sintéticos do motor encontrou zero
+diferenças em 4.536 folhas, incluindo alertas e pendências; não é uma reconferência dos
+backtests históricos. Os comandos e a razão da restauração estão em [CI-06/CI-07](ACHADOS.md).
+A rodada completa após a correção teve **2.593 passed, 13 skipped e 5 failed** no recorte
+do push; as cinco falhas restantes são de navegador neste executor, e Ruff/mypy passaram.
+A [PR #114](https://github.com/OsvaldoSantana/meol/pull/114) conserva o detalhamento e os
+limites. P-186 continua ativa para acompanhar a integração; o bloqueio da política de
+modelos é independente da correção técnica.
+
+---
+
 ## Ao voltar ao desktop
 
 *Encurtada em 03/10/2026: só o que está vivo. A versão anterior, inteira, está no histórico das
